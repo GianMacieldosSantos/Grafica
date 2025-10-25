@@ -31,16 +31,12 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="/" data-testid="link-home">
-          <div className="flex items-center gap-3 hover-elevate active-elevate-2 rounded-md px-3 py-2 cursor-pointer">
+          <div className="flex items-center hover-elevate active-elevate-2 rounded-md p-2 cursor-pointer">
             <img 
               src={logoImage} 
               alt="Gráfica Bento Logo" 
-              className="h-10 w-10 md:h-12 md:w-12 object-contain"
+              className="h-14 w-14 md:h-16 md:w-16 object-contain"
             />
-            <div className="text-xl md:text-2xl font-bold">
-              <span className="text-primary">Gráfica</span>{" "}
-              <span className="text-accent">Bento</span>
-            </div>
           </div>
         </Link>
 
