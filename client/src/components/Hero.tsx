@@ -12,10 +12,7 @@ export default function Hero({ onCtaClick }: HeroProps) {
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
-      <div 
-        className="absolute inset-0" 
-        style={{ background: 'linear-gradient(to right, #086DA8 0%, rgba(8, 109, 168, 0.85) 40%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.3) 100%)' }}
-      />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30" />
 
       <div className="relative z-10 container mx-auto px-4 md:px-6 text-center text-white">
         <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
