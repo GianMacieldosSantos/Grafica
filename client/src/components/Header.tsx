@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Menu, X, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import logoImage from "@assets/freepik__background__76122_1761415144078.png";
 
 interface HeaderProps {
   cartItemCount?: number;
@@ -30,8 +31,13 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="/" data-testid="link-home">
-          <div className="flex items-center gap-2 hover-elevate active-elevate-2 rounded-md px-3 py-2 cursor-pointer">
-            <div className="text-2xl md:text-3xl font-bold">
+          <div className="flex items-center gap-3 hover-elevate active-elevate-2 rounded-md px-3 py-2 cursor-pointer">
+            <img 
+              src={logoImage} 
+              alt="Gráfica Bento Logo" 
+              className="h-10 w-10 md:h-12 md:w-12 object-contain"
+            />
+            <div className="text-xl md:text-2xl font-bold">
               <span className="text-primary">Gráfica</span>{" "}
               <span className="text-accent">Bento</span>
             </div>
