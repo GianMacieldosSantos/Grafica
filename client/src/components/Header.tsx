@@ -45,7 +45,7 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
             <Link key={item.path} href={item.path} data-testid={`link-${item.label.toLowerCase()}`}>
               <Button
                 variant="ghost"
-                className="text-base rounded-full transition-all duration-300 text-white hover:text-white hover:bg-white/20"
+                className="text-base rounded-full transition-all duration-300 text-white hover:text-white hover:bg-white/20 focus-visible:ring-0 focus-visible:ring-offset-0"
               >
                 {item.label}
               </Button>
