@@ -40,12 +40,12 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
           </div>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden md:flex items-center gap-2 flex-1 justify-end mr-4">
           {navItems.map((item) => (
             <Link key={item.path} href={item.path} data-testid={`link-${item.label.toLowerCase()}`}>
               <Button
                 variant={isActive(item.path) ? "secondary" : "ghost"}
-                className={`text-base ${!isActive(item.path) ? "text-white hover:text-white hover:bg-white/10" : ""}`}
+                className={`text-base rounded-full transition-all duration-300 ${!isActive(item.path) ? "text-white hover:text-white hover:bg-white/20" : ""}`}
               >
                 {item.label}
               </Button>
@@ -57,7 +57,7 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
           <Button
             variant="ghost"
             size="icon"
-            className="relative text-white hover:text-white hover:bg-white/10"
+            className="relative text-white hover:text-white hover:bg-white/20 rounded-full transition-all duration-300"
             onClick={onCartClick}
             data-testid="button-cart"
           >
@@ -76,7 +76,7 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden text-white hover:text-white hover:bg-white/10"
+            className="md:hidden text-white hover:text-white hover:bg-white/20 rounded-full transition-all duration-300"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             data-testid="button-mobile-menu"
           >
@@ -92,7 +92,7 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
               <Link key={item.path} href={item.path}>
                 <Button
                   variant={isActive(item.path) ? "secondary" : "ghost"}
-                  className={`w-full justify-start text-base ${!isActive(item.path) ? "text-white hover:text-white hover:bg-white/10" : ""}`}
+                  className={`w-full justify-start text-base rounded-full transition-all duration-300 ${!isActive(item.path) ? "text-white hover:text-white hover:bg-white/20" : ""}`}
                   onClick={() => setMobileMenuOpen(false)}
                   data-testid={`button-mobile-${item.label.toLowerCase()}`}
                 >
