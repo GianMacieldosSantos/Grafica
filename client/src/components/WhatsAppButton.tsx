@@ -1,5 +1,4 @@
 import { SiWhatsapp } from "react-icons/si";
-import { Button } from "@/components/ui/button";
 
 interface WhatsAppButtonProps {
   phoneNumber: string;
@@ -17,14 +16,13 @@ export default function WhatsAppButton({
   };
 
   return (
-    <Button
-      size="icon"
-      className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg bg-[#25D366] hover:bg-[#20BD5A] text-white z-50 animate-in fade-in slide-in-from-bottom-8 duration-500"
+    <button
       onClick={handleClick}
       data-testid="button-whatsapp"
+      className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg bg-[#25D366] hover:bg-[#20BD5A] text-white z-[9999] flex items-center justify-center transition-colors duration-200"
+      aria-label="Contato via WhatsApp"
     >
       <SiWhatsapp className="h-7 w-7" />
-      <span className="sr-only">Contato via WhatsApp</span>
-    </Button>
+    </button>
   );
 }
