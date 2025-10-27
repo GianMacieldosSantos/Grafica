@@ -44,8 +44,8 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
           {navItems.map((item) => (
             <Link key={item.path} href={item.path} data-testid={`link-${item.label.toLowerCase()}`}>
               <Button
-                variant={isActive(item.path) ? "secondary" : "ghost"}
-                className={`text-base rounded-full transition-all duration-300 ${!isActive(item.path) ? "text-white hover:text-white hover:bg-white/20" : ""}`}
+                variant="ghost"
+                className="text-base rounded-full transition-all duration-300 text-white hover:text-white hover:bg-white/20"
               >
                 {item.label}
               </Button>
@@ -91,8 +91,8 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
             {navItems.map((item) => (
               <Link key={item.path} href={item.path}>
                 <Button
-                  variant={isActive(item.path) ? "secondary" : "ghost"}
-                  className={`w-full justify-start text-base rounded-full transition-all duration-300 ${!isActive(item.path) ? "text-white hover:text-white hover:bg-white/20" : ""}`}
+                  variant="ghost"
+                  className="w-full justify-start text-base rounded-full transition-all duration-300 text-white hover:text-white hover:bg-white/20"
                   onClick={() => setMobileMenuOpen(false)}
                   data-testid={`button-mobile-${item.label.toLowerCase()}`}
                 >
