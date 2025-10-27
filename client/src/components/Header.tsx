@@ -34,7 +34,8 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
           <div className="flex items-center p-2 cursor-pointer">
             <img 
               src={logoImage} 
-              alt="Gráfica Bento Logo" 
+              alt="Gráfica Bento Logo"
+              decoding="async"
               className="h-14 w-14 md:h-16 md:w-16 object-contain"
             />
           </div>
@@ -59,6 +60,7 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
             size="icon"
             className="relative text-white hover:text-white hover:bg-white/20 rounded-full transition-all duration-300"
             onClick={onCartClick}
+            aria-label="Abrir carrinho de compras"
             data-testid="button-cart"
           >
             <ShoppingCart className="h-5 w-5" />
@@ -78,6 +80,7 @@ export default function Header({ cartItemCount = 0, onCartClick }: HeaderProps) 
             size="icon"
             className="md:hidden text-white hover:text-white hover:bg-white/20 rounded-full transition-all duration-300"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
             data-testid="button-mobile-menu"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}

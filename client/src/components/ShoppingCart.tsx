@@ -68,6 +68,8 @@ export default function ShoppingCart({
                   <img
                     src={item.image}
                     alt={item.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-20 h-20 object-cover rounded-md"
                   />
                   <div className="flex-1">
@@ -83,6 +85,7 @@ export default function ShoppingCart({
                         size="icon"
                         className="h-8 w-8"
                         onClick={() => onUpdateQuantity?.(item.id, Math.max(1, item.quantity - 1))}
+                        aria-label="Diminuir quantidade"
                         data-testid={`button-decrease-${item.id}`}
                       >
                         <Minus className="h-3 w-3" />
@@ -95,6 +98,7 @@ export default function ShoppingCart({
                         size="icon"
                         className="h-8 w-8"
                         onClick={() => onUpdateQuantity?.(item.id, item.quantity + 1)}
+                        aria-label="Aumentar quantidade"
                         data-testid={`button-increase-${item.id}`}
                       >
                         <Plus className="h-3 w-3" />
@@ -104,6 +108,7 @@ export default function ShoppingCart({
                         size="icon"
                         className="h-8 w-8 ml-auto text-destructive"
                         onClick={() => onRemoveItem?.(item.id)}
+                        aria-label="Remover item do carrinho"
                         data-testid={`button-remove-${item.id}`}
                       >
                         <Trash2 className="h-4 w-4" />

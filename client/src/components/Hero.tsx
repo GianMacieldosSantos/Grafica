@@ -8,9 +8,12 @@ interface HeroProps {
 export default function Hero({ onCtaClick }: HeroProps) {
   return (
     <section className="relative w-full min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroImage})` }}
+      <img
+        src={heroImage}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30" />
 

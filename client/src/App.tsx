@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -10,12 +10,12 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ShoppingCart from "@/components/ShoppingCart";
 import WhatsAppButton from "@/components/WhatsAppButton";
-
 import Home from "@/pages/Home";
-import Shop from "@/pages/Shop";
-import ProductDetail from "@/pages/ProductDetail";
-import Contact from "@/pages/Contact";
-import NotFound from "@/pages/not-found";
+
+const Shop = lazy(() => import("@/pages/Shop"));
+const ProductDetail = lazy(() => import("@/pages/ProductDetail"));
+const Contact = lazy(() => import("@/pages/Contact"));
+const NotFound = lazy(() => import("@/pages/not-found"));
 
 function AppContent() {
   const [cartOpen, setCartOpen] = useState(false);
@@ -26,13 +26,19 @@ function AppContent() {
       <Header cartItemCount={totalItems} onCartClick={() => setCartOpen(true)} />
       
       <main className="flex-1">
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/loja" component={Shop} />
-          <Route path="/produto/:id" component={ProductDetail} />
-          <Route path="/contato" component={Contact} />
-          <Route component={NotFound} />
-        </Switch>
+        <Suspense fallback={
+          <div className="flex items-center justify-center min-h-[60vh]">
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+          </div>
+        }>
+          <Switch>
+            <Route path="/" component={Home} />
+            <Route path="/loja" component={Shop} />
+            <Route path="/produto/:id" component={ProductDetail} />
+            <Route path="/contato" component={Contact} />
+            <Route component={NotFound} />
+          </Switch>
+        </Suspense>
       </main>
 
       <Footer />
