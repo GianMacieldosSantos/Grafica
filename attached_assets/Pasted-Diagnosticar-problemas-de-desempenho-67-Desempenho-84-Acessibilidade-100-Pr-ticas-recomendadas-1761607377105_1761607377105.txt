@@ -1,0 +1,93 @@
+Diagnosticar problemas de desempenho
+67
+Desempenho
+84
+Acessibilidade
+100
+Práticas recomendadas
+92
+SEO
+67
+FCP
++7
+LCP
++0
+TBT
++30
+CLS
++25
+SI
++6
+Desempenho
+Os valores são estimados e podem variar. O índice de desempenho é calculado diretamente por essas métricas.Ver calculadora.
+0–49
+50–89
+90–100
+Final Screenshot
+
+Métricas
+Abrir visualização
+First Contentful Paint
+2,5 s
+Largest Contentful Paint
+9,7 s
+Total Blocking Time
+10 ms
+Cumulative Layout Shift
+0.003
+Speed Index
+5,5 s
+Captured at 27 de out. de 2025, 20:21 BRT
+Moto G Power emulado with Lighthouse 13.0.1
+Sessão de uma única página
+Carregamento inicial da página
+Limitação lenta de 4G
+Using HeadlessChromium 137.0.7151.119 with lr
+Ver Treemap
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Mostrar auditorias relevantes para:
+
+All
+
+FCP
+
+LCP
+
+TBT
+
+CLS
+Insights
+Melhorar a entrega de imagens Economia estimada de 5.013 KiB
+Renderizar solicitações de bloqueio Economia estimada de 1.270 ms
+Descoberta de solicitações de LCP
+Árvore de dependência da rede
+Causas da troca de layout
+Detalhamento da LCP
+Terceiros
+Esses insights também estão disponíveis no painel de desempenho do Chrome DevTools. Grave um rastro para ver informações mais detalhadas.
+Diagnóstico
+Reduza o JavaScript não usado Economia estimada de 59 KiB
+Reduza o CSS não usado Economia estimada de 10 KiB
+Evite payloads de rede muito grandes O tamanho total foi de 5.639 KiB
+Evitar tarefas longas da linha de execução principal 1 tarefa longa encontrada
+Mais informações sobre o desempenho do seu aplicativo. Esses números não afetam diretamente o índice de desempenho.
+Auditorias aprovadas (16)
+Mostrar
+84
+Acessibilidade
+Essas verificações destacam oportunidades para melhorar a acessibilidade do seu app da Web. A detecção automática só detecta um subconjunto de problemas e não garante a acessibilidade do seu app da Web. Portanto, também recomendamos o teste manual.
+Nomes e etiquetas
+Os botões não têm um nome acessível
+Veja aqui oportunidades de melhorar a semântica dos controles do seu aplicativo. Isso pode melhorar a experiência de usuários de tecnologias assistivas, como leitores de tela.
+Práticas recomendadas
+[user-scalable="no"] é usado no elemento <meta name="viewport"> ou o atributo [maximum-scale] é menor que 5.
+Esses itens destacam as práticas recomendadas comuns para acessibilidade.
+Contraste
+As cores de primeiro e segundo plano não têm uma taxa de contraste suficiente.
