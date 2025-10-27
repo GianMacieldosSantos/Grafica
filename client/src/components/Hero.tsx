@@ -19,7 +19,7 @@ export default function Hero({ onCtaClick }: HeroProps) {
           Imprimindo Confiança
         </h1>
         <p className="text-xl md:text-2xl mb-8 text-white/90 max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-150">
-          Qualidade profissional em cada impressão. Cartões de visita, panfletos, folders e muito mais.
+          Qualidade profissional em cada impressão.
         </p>
         <Button
           size="lg"
