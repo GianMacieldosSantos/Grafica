@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 
 interface WhatsAppButtonProps {
@@ -23,7 +23,7 @@ export default function WhatsAppButton({
       onClick={handleClick}
       data-testid="button-whatsapp"
     >
-      <MessageCircle className="h-7 w-7" />
+      <SiWhatsapp className="h-7 w-7" />
       <span className="sr-only">Contato via WhatsApp</span>
     </Button>
   );
