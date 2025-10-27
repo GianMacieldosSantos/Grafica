@@ -1,8 +1,32 @@
 import ContactForm from "@/components/ContactForm";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Contact() {
+  const { toast } = useToast();
+
+  const contactMutation = useMutation({
+    mutationFn: async (data: any) => {
+      return apiRequest("POST", "/api/contact", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Mensagem enviada!",
+        description: "Entraremos em contato em breve.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Erro ao enviar mensagem",
+        description: "Tente novamente mais tarde.",
+        variant: "destructive",
+      });
+    },
+  });
+
   return (
     <div className="min-h-screen py-12 bg-background">
       <div className="container mx-auto px-4 md:px-6">
@@ -15,7 +39,7 @@ export default function Contact() {
 
         <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           <div>
-            <ContactForm onSubmit={(data) => console.log("Contact form submitted:", data)} />
+            <ContactForm onSubmit={(data) => contactMutation.mutate(data)} />
           </div>
 
           <div className="space-y-6">

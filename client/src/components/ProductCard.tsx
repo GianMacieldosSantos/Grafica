@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 interface ProductCardProps {
   id: string;
   name: string;
-  price: number;
+  price: number | string;
   image: string;
   category?: string;
   onAddToCart?: () => void;
@@ -21,6 +21,8 @@ export default function ProductCard({
   onAddToCart,
   onClick,
 }: ProductCardProps) {
+  const numPrice = typeof price === 'string' ? parseFloat(price) : price;
+  
   return (
     <Card
       className="overflow-hidden hover-elevate transition-all duration-300 hover:shadow-lg cursor-pointer"
@@ -44,7 +46,7 @@ export default function ProductCard({
           {name}
         </h3>
         <p className="text-2xl font-bold text-accent" data-testid={`text-price-${id}`}>
-          R$ {price.toFixed(2)}
+          R$ {numPrice.toFixed(2)}
         </p>
       </CardContent>
       <CardFooter className="p-4 pt-0">

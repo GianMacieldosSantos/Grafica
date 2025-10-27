@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useLocation } from "wouter";
 import ProductCard from "@/components/ProductCard";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
+import { useProducts } from "@/hooks/useProducts";
 import {
   Select,
   SelectContent,
@@ -18,37 +19,42 @@ import flyersImage from "@assets/generated_images/Flyers_and_brochures_product_1
 import foldersImage from "@assets/generated_images/Folder_brochures_product_image_3503c065.png";
 import bagsImage from "@assets/generated_images/Paper_bags_product_image_05f0a129.png";
 
-const allProducts = [
-  { id: "1", name: "Cartão de Visita Premium", price: 89.90, image: businessCardsImage, category: "Cartões" },
-  { id: "2", name: "Cartão de Visita Econômico", price: 59.90, image: businessCardsImage, category: "Cartões" },
-  { id: "3", name: "Panfleto A5 Colorido", price: 149.90, image: flyersImage, category: "Panfletos" },
-  { id: "4", name: "Panfleto A4 Frente e Verso", price: 199.90, image: flyersImage, category: "Panfletos" },
-  { id: "5", name: "Folder Triplo", price: 199.90, image: foldersImage, category: "Folders" },
-  { id: "6", name: "Folder Duplo Premium", price: 159.90, image: foldersImage, category: "Folders" },
-  { id: "7", name: "Sacola Kraft Personalizada", price: 259.90, image: bagsImage, category: "Sacolas" },
-  { id: "8", name: "Sacola Papel Branco", price: 229.90, image: bagsImage, category: "Sacolas" },
-];
+const imageMap: Record<string, string> = {
+  "/assets/business-cards.png": businessCardsImage,
+  "/assets/flyers.png": flyersImage,
+  "/assets/folders.png": foldersImage,
+  "/assets/bags.png": bagsImage,
+};
 
 export default function Shop() {
   const [, setLocation] = useLocation();
   const { addItem } = useCart();
   const { toast } = useToast();
+  const { data: allProducts, isLoading } = useProducts();
   const [searchTerm, setSearchTerm] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
 
-  const handleAddToCart = (product: typeof allProducts[0]) => {
-    addItem(product);
+  const handleAddToCart = (product: any) => {
+    addItem({
+      id: product.id,
+      name: product.name,
+      price: parseFloat(product.price),
+      image: imageMap[product.image] || businessCardsImage,
+    });
     toast({
       title: "Produto adicionado!",
       description: `${product.name} foi adicionado ao carrinho.`,
     });
   };
 
-  const filteredProducts = allProducts.filter((product) => {
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = categoryFilter === "all" || product.category === categoryFilter;
-    return matchesSearch && matchesCategory;
-  });
+  const filteredProducts = useMemo(() => {
+    if (!allProducts) return [];
+    return allProducts.filter((product) => {
+      const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesCategory = categoryFilter === "all" || product.category === categoryFilter;
+      return matchesSearch && matchesCategory;
+    });
+  }, [allProducts, searchTerm, categoryFilter]);
 
   return (
     <div className="min-h-screen py-12 bg-background">
@@ -85,23 +91,35 @@ export default function Shop() {
           </Select>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              {...product}
-              onAddToCart={() => handleAddToCart(product)}
-              onClick={() => setLocation(`/produto/${product.id}`)}
-            />
-          ))}
-        </div>
-
-        {filteredProducts.length === 0 && (
-          <div className="text-center py-16">
-            <p className="text-lg text-muted-foreground">
-              Nenhum produto encontrado com os filtros selecionados.
-            </p>
+        {isLoading ? (
+          <div className="flex justify-center py-12">
+            <div className="animate-spin w-12 h-12 border-4 border-primary border-t-transparent rounded-full" />
           </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {filteredProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  id={product.id}
+                  name={product.name}
+                  price={product.price}
+                  image={imageMap[product.image] || businessCardsImage}
+                  category={product.category}
+                  onAddToCart={() => handleAddToCart(product)}
+                  onClick={() => setLocation(`/produto/${product.id}`)}
+                />
+              ))}
+            </div>
+
+            {filteredProducts.length === 0 && (
+              <div className="text-center py-16">
+                <p className="text-lg text-muted-foreground">
+                  Nenhum produto encontrado com os filtros selecionados.
+                </p>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

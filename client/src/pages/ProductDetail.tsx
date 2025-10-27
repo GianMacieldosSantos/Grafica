@@ -14,53 +14,18 @@ import { Label } from "@/components/ui/label";
 import { Minus, Plus, ArrowLeft } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
+import { useProduct } from "@/hooks/useProducts";
 
 import businessCardsImage from "@assets/generated_images/Business_cards_product_image_d74c4f9e.png";
 import flyersImage from "@assets/generated_images/Flyers_and_brochures_product_15ea8f18.png";
 import foldersImage from "@assets/generated_images/Folder_brochures_product_image_3503c065.png";
 import bagsImage from "@assets/generated_images/Paper_bags_product_image_05f0a129.png";
 
-const productDetails: Record<string, any> = {
-  "1": {
-    id: "1",
-    name: "Cartão de Visita Premium",
-    price: 89.90,
-    image: businessCardsImage,
-    category: "Cartões",
-    description: "Cartões de visita profissionais impressos em papel de alta gramatura com acabamento premium. Ideal para causar uma excelente primeira impressão.",
-    sizes: ["85x54mm (Padrão)", "90x50mm"],
-    finishes: ["Fosco", "Brilhante", "Verniz Localizado"],
-  },
-  "2": {
-    id: "2",
-    name: "Panfleto A5 Colorido",
-    price: 149.90,
-    image: flyersImage,
-    category: "Panfletos",
-    description: "Panfletos coloridos em formato A5, perfeitos para divulgar seu negócio ou evento. Impressão 4x4 cores.",
-    sizes: ["A5 (148x210mm)", "A6 (105x148mm)"],
-    finishes: ["Fosco", "Brilhante"],
-  },
-  "3": {
-    id: "3",
-    name: "Folder Triplo",
-    price: 199.90,
-    image: foldersImage,
-    category: "Folders",
-    description: "Folders com dobra tripla, ideais para apresentações comerciais e materiais promocionais detalhados.",
-    sizes: ["A4 Aberto", "Carta Aberto"],
-    finishes: ["Fosco", "Brilhante", "Laminação"],
-  },
-  "4": {
-    id: "4",
-    name: "Sacola Kraft Personalizada",
-    price: 259.90,
-    image: bagsImage,
-    category: "Sacolas",
-    description: "Sacolas de papel kraft personalizadas, ecológicas e resistentes. Perfeitas para lojas e eventos.",
-    sizes: ["P (20x15x8cm)", "M (30x20x10cm)", "G (40x30x12cm)"],
-    finishes: ["Natural", "Branco", "Colorido"],
-  },
+const imageMap: Record<string, string> = {
+  "/assets/business-cards.png": businessCardsImage,
+  "/assets/flyers.png": flyersImage,
+  "/assets/folders.png": foldersImage,
+  "/assets/bags.png": bagsImage,
 };
 
 export default function ProductDetail() {
@@ -68,12 +33,19 @@ export default function ProductDetail() {
   const [, setLocation] = useLocation();
   const { addItem } = useCart();
   const { toast } = useToast();
-
-  const product = params?.id ? productDetails[params.id] : null;
+  const { data: product, isLoading } = useProduct(params?.id);
 
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedFinish, setSelectedFinish] = useState("");
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin w-12 h-12 border-4 border-primary border-t-transparent rounded-full" />
+      </div>
+    );
+  }
 
   if (!product) {
     return (
@@ -88,7 +60,12 @@ export default function ProductDetail() {
 
   const handleAddToCart = () => {
     for (let i = 0; i < quantity; i++) {
-      addItem(product);
+      addItem({
+        id: product.id,
+        name: product.name,
+        price: parseFloat(product.price),
+        image: imageMap[product.image] || businessCardsImage,
+      });
     }
     toast({
       title: "Produto adicionado!",
@@ -113,7 +90,7 @@ export default function ProductDetail() {
           <div>
             <div className="aspect-square rounded-lg overflow-hidden bg-muted mb-4">
               <img
-                src={product.image}
+                src={imageMap[product.image] || businessCardsImage}
                 alt={product.name}
                 className="w-full h-full object-cover"
                 data-testid="img-product"
@@ -129,7 +106,7 @@ export default function ProductDetail() {
               {product.name}
             </h1>
             <p className="text-4xl font-bold text-accent mb-6" data-testid="text-product-price">
-              R$ {product.price.toFixed(2)}
+              R$ {parseFloat(product.price).toFixed(2)}
             </p>
 
             <Card className="mb-6">
@@ -149,7 +126,7 @@ export default function ProductDetail() {
                     <SelectValue placeholder="Selecione o tamanho" />
                   </SelectTrigger>
                   <SelectContent>
-                    {product.sizes.map((size: string) => (
+                    {product.sizes?.map((size: string) => (
                       <SelectItem key={size} value={size}>
                         {size}
                       </SelectItem>
@@ -165,7 +142,7 @@ export default function ProductDetail() {
                     <SelectValue placeholder="Selecione o acabamento" />
                   </SelectTrigger>
                   <SelectContent>
-                    {product.finishes.map((finish: string) => (
+                    {product.finishes?.map((finish: string) => (
                       <SelectItem key={finish} value={finish}>
                         {finish}
                       </SelectItem>
